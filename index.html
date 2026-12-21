@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="it" manifest="cache.appcache">
+<html lang="en" manifest="cache.appcache">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -45,27 +45,27 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     <div class="hero-copy">
       <p class="eyebrow"><i></i> CONSOLE ENVIRONMENT / B33 EDITION</p>
       <h1 id="page-title">PS4 <span>GOLDHEN.</span></h1>
-      <p class="lede">Un accesso ordinato al loader per PS4. Controlla il firmware della console, scegli il payload e segui lo stato della cache prima dell’avvio.</p>
+      <p class="lede">A streamlined PS4 loader. Check your console firmware, choose a payload, and monitor the offline cache status before launch.</p>
       <div class="hero-foot"><b>GOLDHEN</b><span class="sep"></span><span>HEN</span><span class="sep"></span><span>OFFLINE CACHE</span></div>
     </div>
 
     <section class="console-card" aria-labelledby="console-title">
       <div class="card-head">
-        <div><p class="card-kicker">CONFIGURAZIONE CONSOLE</p><h2 id="console-title">Host PS4</h2></div>
+        <div><p class="card-kicker">CONSOLE CONFIGURATION</p><h2 id="console-title">PS4 Host</h2></div>
         <span class="card-step"><b>01</b> / 02</span>
       </div>
       <div class="status-grid" aria-live="polite">
-        <div class="status-cell"><span class="lbl">Firmware rilevato</span><span class="val" id="v-fw">Rilevamento…</span></div>
-        <div class="status-cell"><span class="lbl">Compatibilità host</span><span class="val" id="v-sup">—</span></div>
-        <div class="status-cell"><span class="lbl">Stato loader</span><span class="val" id="v-st">Controllo firmware…</span></div>
-        <div class="status-cell"><span class="lbl">Cache offline</span><span class="val" id="v-cache">—</span></div>
+        <div class="status-cell"><span class="lbl">Firmware Detected</span><span class="val" id="v-fw">Detecting…</span></div>
+        <div class="status-cell"><span class="lbl">Host Compatibility</span><span class="val" id="v-sup">—</span></div>
+        <div class="status-cell"><span class="lbl">Loader Status</span><span class="val" id="v-st">Checking firmware…</span></div>
+        <div class="status-cell"><span class="lbl">Offline Cache</span><span class="val" id="v-cache">—</span></div>
       </div>
 
       <div class="firmware-row">
         <div class="firmware-select-wrap">
-          <label class="field-label" for="fw-select">SELEZIONA FIRMWARE</label>
+          <label class="field-label" for="fw-select">SELECT FIRMWARE</label>
           <select id="fw-select" name="firmware" aria-describedby="selection-note">
-            <option value="" selected disabled>Seleziona firmware</option>
+            <option value="" selected disabled>Select firmware</option>
             <option value="10.01">10.01</option><option value="11.00">11.00</option>
             <option value="11.50">11.50</option><option value="11.52">11.52</option>
             <option value="12.00">12.00</option><option value="12.02">12.02</option>
@@ -76,40 +76,40 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             <option value="14.02">14.02</option><option value="14.04">14.04</option>
           </select>
         </div>
-        <div class="selected-value"><span class="field-label">SCELTO</span><span class="val" id="v-selected">—</span></div>
+        <div class="selected-value"><span class="field-label">SELECTED</span><span class="val" id="v-selected">—</span></div>
       </div>
       <div class="model-row" id="model-row">
-        <span class="field-label">MODELLO PS4</span>
-        <div class="model-choices" id="model-choices" role="group" aria-label="Seleziona il modello PS4">
+        <span class="field-label">PS4 MODEL</span>
+        <div class="model-choices" id="model-choices" role="group" aria-label="Select PS4 Model">
           <button class="model-choice" type="button" data-model="fat" aria-pressed="false">Fat</button>
           <button class="model-choice" type="button" data-model="slim" aria-pressed="false">Slim</button>
           <button class="model-choice" type="button" data-model="pro" aria-pressed="false">Pro</button>
         </div>
-        <p class="model-note" id="model-note">Seleziona Fat, Slim o Pro. Su PS4 Pro 14.04 GoldHEN usa il percorso DMEM con conferma esplicita.</p>
+        <p class="model-note" id="model-note">Select Fat, Slim, or Pro. On PS4 Pro 14.04, GoldHEN uses the DMEM path with explicit confirmation.</p>
       </div>
-      <p id="selection-note" class="selection-note dim" aria-live="polite">Il loader verifica la versione installata sulla console.</p>
+      <p id="selection-note" class="selection-note dim" aria-live="polite">The loader verifies the firmware version installed on the console.</p>
 
       <div id="picker" aria-live="polite">
-        <div class="ptitle" id="picker-title">Pronto</div>
+        <div class="ptitle" id="picker-title">Ready</div>
         <div class="btns" id="btn-container"></div>
       </div>
       <div id="pro-dmem-card" hidden>
-        <p class="pro-dmem-kicker">Percorso PS4 Pro · firmware 14.04</p>
-        <p class="pro-dmem-copy">GoldHEN usa il test DMEM Pro. Se viene trovato un candidato, prima di liberare fino a 12 blocchi da 64 KiB che potrebbero appartenere a un altro processo, il loader mostra l’intervallo preciso e chiede conferma. Il test può interrompere video o browser e richiedere il riavvio; se confermato, GoldHEN prosegue solo dopo i controlli della mappa.</p>
-        <button id="pro-dmem-test-btn" class="btn ghost" type="button">Avvia con log dettagliato</button>
+        <p class="pro-dmem-kicker">PS4 Pro Path · Firmware 14.04</p>
+        <p class="pro-dmem-copy">GoldHEN uses the Pro DMEM test. If a candidate is found, before releasing up to 12 64-KiB blocks that may belong to another process, the loader shows the exact range and asks for confirmation. The test may interrupt video or browser activity and require a restart; if confirmed, GoldHEN proceeds only after the memory-map checks.</p>
+        <button id="pro-dmem-test-btn" class="btn ghost" type="button">Start with detailed log</button>
       </div>
       <div id="note" aria-live="polite"></div>
     </section>
   </section>
 
-  <section class="info-strip" aria-label="Funzioni host">
-    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Rilevamento firmware</h3><p>La versione effettiva viene letta dal browser PS4.</p></div></article>
-    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN o HEN</h3><p>Scegli il payload disponibile per il flusso rilevato.</p></div></article>
-    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Stato e aggiornamenti della cache sono mostrati qui.</p></div></article>
+  <section class="info-strip" aria-label="Host Features">
+    <article class="info-item"><span class="info-num">01</span><span class="info-icon" aria-hidden="true">◈</span><div><h3>Firmware Detection</h3><p>The actual firmware version is read from the PS4 browser.</p></div></article>
+    <article class="info-item"><span class="info-num">02</span><span class="info-icon" aria-hidden="true">◎</span><div><h3>GoldHEN or HEN</h3><p>Choose the payload available for the detected firmware flow.</p></div></article>
+    <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Offline Cache</h3><p>Cache status and updates are shown here.</p></div></article>
   </section>
   <aside class="notice">
     <span class="notice-icon" aria-hidden="true">i</span>
-    <p>La scelta firmware è un controllo visivo: non sostituisce il rilevamento della console né modifica gli offset. Usa il loader solo sulla tua PS4.</p>
+    <p>Firmware selection is a visual check: it does not replace console detection or change offsets. Use the loader only on your own PS4.</p>
   </aside>
 </main>
 <footer class="footer"><span>© <span id="year"></span> PS4 GOLDHEN</span><span class="foot-mid">PS4 BROWSER HOST · COMMUNITY</span><span>FIRMWARE 10.01 — 14.04</span></footer><script>
@@ -214,16 +214,16 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         var modelMissing = key === "14.04" && supported && !selectedModel;
         var hint = $("selection-note");
         if (mismatch) {
-            hint.textContent = "La scelta non coincide con il firmware rilevato sulla console.";
+            hint.textContent = "The selection does not match the firmware detected on the console.";
             hint.className = "selection-note warn";
         } else if (modelMissing) {
-            hint.textContent = "Scegli Fat, Slim o Pro per abilitare l’avvio su firmware 14.04.";
+            hint.textContent = "Select Fat, Slim, or Pro to enable launch on firmware 14.04.";
             hint.className = "selection-note warn";
         } else if (key && selected === key) {
-            hint.textContent = "La selezione coincide con il firmware rilevato.";
+            hint.textContent = "The selection matches the detected firmware.";
             hint.className = "selection-note ok";
         } else {
-            hint.textContent = "Il loader verifica nuovamente la versione installata prima dell’avvio.";
+            hint.textContent = "The loader checks the installed firmware version again before launch.";
             hint.className = "selection-note dim";
         }
         var buttons = $("btn-container").querySelectorAll("button");
@@ -232,19 +232,19 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             buttons[0].textContent = key === "14.04" && selectedModel === "pro"
               ? "GoldHEN · DMEM Pro" : "GoldHEN";
         }
-        if (mismatch) setState("Firmware selezionato diverso", "warn");
-        else if (modelMissing) setState("Seleziona il modello PS4", "warn");
-        else if (supported && $("picker").style.display === "block") setState("Pronto", "ok");
+        if (mismatch) setState("Firmware Selection Mismatch", "warn");
+        else if (modelMissing) setState("Select PS4 Model", "warn");
+        else if (supported && $("picker").style.display === "block") setState("Ready", "ok");
         try { localStorage.setItem("b33-goldhen-firmware", selected); } catch (e) {}
     }
     fwSelect.addEventListener("change", updateFirmwareChoice, false);
 
-    set("v-fw", key || "Non PS4", key ? "ok" : "err");
-    set("v-sup", supported ? "Supportato" : "Non supportato", supported ? "ok" : "err");
+    set("v-fw", key || "Not PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Unsupported", supported ? "ok" : "err");
     updateFirmwareChoice();
 
     function go(payload) {
-        setState("Avvio del loader...", "warn");
+        setState("Starting loader...", "warn");
         try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         if (payload) options.set("payload", payload);
@@ -262,7 +262,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         if (!(key === "14.04" && supported && fwSelect.value === "14.04"
               && selectedModel === "pro")) return;
         try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
-        setState("Avvio del test manuale DMEM Pro...", "warn");
+        setState("Starting manual DMEM Pro test...", "warn");
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         options.set("payload", "goldhen");
         options.set("model", "pro");
@@ -281,18 +281,18 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         container.innerHTML = "";
 
         if (!isSupported) {
-            setState("Firmware non supportato", "err");
-            ptitle.textContent = "Non verificato (" + (key || "sconosciuto") + ")";
+            setState("Unsupported Firmware", "err");
+            ptitle.textContent = "Not verified (" + (key || "unknown") + ")";
 
             var btn = document.createElement("button");
             btn.className = "btn ghost";
-            btn.textContent = "Avvia comunque";
+            btn.textContent = "Launch Anyway";
             btn.onclick = function () { go(); };
             container.appendChild(btn);
             btn.focus();
         } else {
             setState("Ready", "ok");
-            ptitle.textContent = "Scegli payload (premi X)";
+            ptitle.textContent = "Choose Payload (press X)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
@@ -351,18 +351,18 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     }
 
     function promptReload() {
-        setState("Aggiornamento pronto", "warn");
+        setState("Update Ready", "warn");
         var picker = $("picker");
         var container = $("btn-container");
         var ptitle = $("picker-title");
 
         picker.style.display = "block";
-        ptitle.textContent = "Cache aggiornata";
+        ptitle.textContent = "Cache Updated";
         container.innerHTML = "";
 
         var btn = document.createElement("button");
         btn.className = "btn";
-        btn.textContent = "Ricarica pagina";
+        btn.textContent = "Reload Page";
         btn.onclick = function () { location.reload(); };
         container.appendChild(btn);
         btn.focus();
@@ -371,26 +371,26 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     var ac = window.applicationCache;
 
     function cacheReady() {
-        setCache("cache pronta offline", true);
+        setCache("Offline cache ready", true);
         showPicker(supported);
     }
     function cacheError() {
         if (ac.status === ac.IDLE) return cacheReady();
-        setCache("cache non disponibile — riconnetti e ricarica", false);
+        setCache("Cache unavailable — reconnect and reload", false);
         showPicker(supported);
     }
     function cacheUpdated() {
         try { ac.swapCache(); } catch (e) {}
-        setCache("update downloaded", true);
+        setCache("Update downloaded", true);
         promptReload();
     }
     function cacheDownloading() {
-        setCache("salvataggio cache offline...", false);
+        setCache("Saving offline cache...", false);
         $("picker").style.display = "none";
     }
 
     if (!ac) {
-        setCache("cache offline non supportata", false);
+        setCache("Offline cache unsupported", false);
         showPicker(supported);
     } else {
         ac.addEventListener("downloading", cacheDownloading, false);
@@ -407,7 +407,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         else if (ac.status === ac.IDLE)         cacheReady();
         else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
         else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
-        else setCache("controllo cache...", false);
+        else setCache("Checking cache...", false);
     }
 })();
 </script>
