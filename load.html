@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="it" manifest="cache.appcache">
+<html lang="en" manifest="cache.appcache">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -41,13 +41,13 @@
 </head>
 <body>
   <header id="brand"><span class="brand-mark" aria-hidden="true"><span>PS4</span></span><span> <b>GOLDHEN</b></span><span class="brand-sep">PS4 HOST · 13.XX — 14.04</span></header>
-  <div id="spin" role="status" aria-label="Loader in esecuzione"></div>
-  <div id="loader-hint">Caricamento in corso · non ricaricare la pagina</div>
-  <div id="msg" role="alert">Riavvia la console</div>
+  <div id="spin" role="status" aria-label="Loader running"></div>
+  <div id="loader-hint">Loading · do not reload the page</div>
+  <div id="msg" role="alert">Restart the console</div>
   <div id="success" role="status">
     <div id="success-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7" /></svg></div>
-    <div id="success-label">Avvio completato</div>
-    <div id="success-sub">PS4 GOLDHEN · CONSOLE PRONTA</div>
+    <div id="success-label">Launch complete</div>
+    <div id="success-sub">PS4 GOLDHEN · CONSOLE READY</div>
   </div>
   <div id="wrap"><div id="result" role="status" aria-live="assertive"></div><div id="state"></div><div id="out"></div></div><script>
       var rawQuery = location.search || location.hash.slice(1);
@@ -55,7 +55,7 @@
       var payload = urlParams.get("payload");
       if (payload === "hen" || payload === "goldhen") window.selectedPayload = payload;
       var consoleModelLabels = { pro: "PS4 Pro", slim: "PS4 Slim", fat: "PS4 Fat" };
-      var consoleModel = consoleModelLabels[urlParams.get("model")] || "Non indicato";
+      var consoleModel = consoleModelLabels[urlParams.get("model")] || "Not specified";
       var launchRecovery = null;
       try {
         var storedLaunch = localStorage.getItem("b33-goldhen-launch-status");
@@ -75,11 +75,11 @@
         var recoveredPayload = launchRecovery.payload === "hen" ? "HEN" : "GoldHEN";
         document.getElementById("success-label").textContent =
           launchRecovery.state === "started"
-            ? recoveredPayload + " avviato con successo" : "Avvio " + recoveredPayload + " in corso";
+            ? recoveredPayload + " started successfully" : recoveredPayload + " launch in progress";
         document.getElementById("success-sub").textContent =
           launchRecovery.state === "started"
-            ? "B33 " + recoveredPayload.toUpperCase() + " · CONSOLE PRONTA"
-            : "B33 " + recoveredPayload.toUpperCase() + " · BROWSER RIAVVIATO DURANTE IL LANCIO";
+            ? "B33 " + recoveredPayload.toUpperCase() + " · CONSOLE READY"
+            : "B33 " + recoveredPayload.toUpperCase() + " · BROWSER RESTARTED DURING LAUNCH";
       }
       var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
       var proDmemManualExplicit = urlParams.get("pro_dmem_manual") === "1";
@@ -89,7 +89,7 @@
       var proDmemManualRequested = proDmemManualExplicit || proDmemManualAuto;
       if (proDmemManualRequested) {
         document.getElementById("loader-hint").textContent =
-          "TEST DMEM PRO · nessuna memoria verrà liberata senza conferma esplicita";
+          "PS4 PRO DMEM TEST · no memory will be released without explicit confirmation";
       }
 
       // Automatic diagnostic collector: async only, never blocks the exploit.
