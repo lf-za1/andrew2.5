@@ -473,18 +473,18 @@
           var _manualAccepted = false;
           try {
             _manualAccepted = typeof window.confirm === "function" && window.confirm(
-              "B33 GOLDHEN — TEST MANUALE DMEM PS4 PRO 14.04\n\n"
-              + "La mappa ha meno di 12 blocchi liberi consecutivi in q=0x41. "
-              + "Il test proverà a liberare " + _manualBestBlocks.length + " blocchi da 64 KiB "
-              + "(" + Math.floor(_manualBytes / 1024) + " KiB) nel range "
+              "B33 GOLDHEN — PS4 PRO 14.04 MANUAL DMEM TEST\n\n"
+              + "The map has fewer than 12 consecutive free blocks in q=0x41. "
+              + "The test will try to release " + _manualBestBlocks.length + " 64-KiB blocks "
+              + "(" + Math.floor(_manualBytes / 1024) + " KiB) in the range "
               + hx(_manualStartPa.hi, _manualStartPa.lo) + " .. "
               + hx(_manualEndPa.hi, _manualEndPa.lo) + ".\n\n"
-              + "Questi blocchi risultano occupati e senza record del processo browser; "
-              + "possono appartenere al decoder video o a un altro processo. Il video può "
-              + "fermarsi e il browser/XMB può bloccarsi. Se il rilascio riesce, la catena "
-              + "GoldHEN proseguirà automaticamente solo dopo i controlli della mappa. "
-              + "Potrebbe essere necessario riavviare la console.\n\n"
-              + "Confermi il test manuale? Annulla per non liberare memoria."
+              + "These blocks appear occupied and have no browser-process record; "
+              + "they may belong to the video decoder or another process. Video may "
+              + "stop and the browser/XMB may freeze. If release succeeds, the "
+              + "GoldHEN chain will proceed automatically only after the map checks. "
+              + "You may need to restart the console.\n\n"
+              + "Confirm the manual test? Cancel to release no memory."
             );
           } catch (_manualConfirmErr) { _manualAccepted = false; }
           if (!_manualAccepted) {

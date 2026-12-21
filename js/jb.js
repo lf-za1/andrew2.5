@@ -79,8 +79,8 @@ function finishUI(ok) {
       const payloadName = (confirmedLaunch ? confirmedLaunch.payload : window.selectedPayload) === "hen"
         ? "HEN" : "GoldHEN";
       result.textContent = ok
-        ? "Avvio completato · " + payloadName + " avviato con successo"
-        : "Avvio non completato · consulta il log per il punto di arresto";
+        ? "Launch complete · " + payloadName + " started successfully"
+        : "Launch incomplete · check the log for the stopping point";
       result.className = ok ? "ok" : "bad";
     }
     return;
@@ -90,7 +90,7 @@ function finishUI(ok) {
     if (successLabel) {
       successLabel.textContent =
         (window.selectedPayload === "hen" ? "HEN" : "GoldHEN")
-        + " avviato con successo";
+        + " started successfully";
     }
   }
   if (!ok) {
@@ -108,19 +108,19 @@ function finishUI(ok) {
     const msg = document.getElementById("msg");
     if (msg && manualDmemSkipped && dmemPlanMissing) {
       msg.textContent =
-        "PS4 Pro 14.04: nessun piano DMEM sicuro per questo avvio. Nessuna memoria è stata liberata; consulta il log tecnico.";
+        "PS4 Pro 14.04: no safe DMEM plan exists for this launch. No memory was released; check the technical log.";
     } else if (msg && dmemPlanMissing) {
       msg.textContent =
-        "Avvio interrotto: la mappa DMEM non è compatibile con il piano disponibile. Consulta il log tecnico prima di riprovare.";
+        "Launch stopped: the DMEM map is incompatible with the available plan. Check the technical log before retrying.";
     } else if (msg && webkitCoreFailed) {
       msg.textContent =
-        "Avvio interrotto nella fase WebKit: il controllo iniziale non è riuscito dopo i tentativi disponibili. Il test DMEM non è stato raggiunto; consulta il log tecnico.";
+        "Launch stopped during the WebKit phase: the initial check failed after the available attempts. The DMEM test was not reached; check the technical log.";
     } else if (msg && stageFailure.indexOf("gate failed") !== -1) {
       msg.textContent =
-        "Avvio interrotto prima del caricamento di GoldHEN: un controllo della catena non è riuscito. Consulta il log tecnico per il dettaglio.";
+        "Launch stopped before loading GoldHEN: a chain check failed. Check the technical log for details.";
     } else if (msg) {
       msg.textContent =
-        "Avvio non riuscito. Consulta il log tecnico per conoscere il motivo prima di riprovare.";
+        "Launch failed. Check the technical log to learn the reason before retrying.";
     }
   }
   document.body.className = ok ? "done" : "fail";
